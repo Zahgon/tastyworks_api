@@ -32,22 +32,7 @@ class Watchlist(object):
         Returns:
             Watchlist:  Instance of Watchlist()
         """
-        inst = cls()
-        for item in data:
-            try:
-                inst.securities[item['symbol']] = {
-                    'instrument_type': item['instrument-type']
-                }
-            except KeyError:
-                try:
-                    inst.securities[item['symbol']] = {
-                        'instrument_type': item['instrument_type']
-                    }
-                except KeyError:
-                    inst.securities[item['symbol']] = {
-                        'instrument_type': None
-                    }
-        return inst
+        pass
 
     def __str__(self):
         """String Representation"""
@@ -97,25 +82,4 @@ class WatchlistGroup(object):
         Returns:
             WatchlistGroup: Instance of WatchlistGroup()
         """
-        url = f'{session.API_url}/public-watchlists' if public else f'{session.API_url}/watchlists'
-
-        async with aiohttp.request('GET', url, headers=session.get_request_headers()) as resp:
-            if resp.status != 200:
-                raise Exception(
-                    f'Failed retrieving watchlists, Response status: {resp.status}; message: {resp.json()["error"]["message"]}'
-                )
-            data = await resp.json()
-
-        data = data['data']['items']
-        inst = cls()
-        for entry in data:
-            list_data = entry['watchlist-entries']
-            wlist = Watchlist.from_list(list_data)
-            wlist.name = entry['name']
-            try:
-                wlist.group_name = entry['group-name']
-            except KeyError:
-                pass
-            inst.watchlists[wlist.name] = wlist
-
-        return inst
+        pass

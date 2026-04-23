@@ -100,16 +100,7 @@ class TradingAccount(object):
         Returns:
             dict: account attributes
         """
-        url = '{}/accounts/{}/balances'.format(
-            session.API_url,
-            account.account_number
-        )
-
-        async with aiohttp.request('GET', url, headers=session.get_request_headers()) as response:
-            if response.status != 200:
-                raise Exception('Could not get trading account balance info from Tastyworks...')
-            data = (await response.json())['data']
-        return data
+        pass
 
     async def get_positions(self, session, account):
         """
@@ -121,16 +112,7 @@ class TradingAccount(object):
         Returns:
             dict: account attributes
         """
-        url = '{}/accounts/{}/positions'.format(
-            session.API_url,
-            account.account_number
-        )
-
-        async with aiohttp.request('GET', url, headers=session.get_request_headers()) as response:
-            if response.status != 200:
-                raise Exception('Could not get open positions info from Tastyworks...')
-            data = (await response.json())['data']['items']
-        return data
+        pass
 
     async def get_live_orders(self, session, account):
         """
@@ -142,16 +124,7 @@ class TradingAccount(object):
         Returns:
             dict: account attributes
         """
-        url = '{}/accounts/{}/orders/live'.format(
-            session.API_url,
-            account.account_number
-        )
-
-        async with aiohttp.request('GET', url, headers=session.get_request_headers()) as response:
-            if response.status != 200:
-                raise Exception('Could not get live orders info from Tastyworks...')
-            data = (await response.json())['data']['items']
-        return data
+        pass
 
     async def get_history(self, session, account):
         """
@@ -163,16 +136,7 @@ class TradingAccount(object):
         Returns:
             dict: account attributes
         """
-        url = '{}/accounts/{}/transactions'.format(
-            session.API_url,
-            account.account_number
-        )
-
-        async with aiohttp.request('GET', url, headers=session.get_request_headers()) as response:
-            if response.status != 200:
-                raise Exception('Could not get history info from Tastyworks...')
-            data = (await response.json())['data']
-        return data
+        pass
 
 
 def _get_execute_order_json(order: Order):

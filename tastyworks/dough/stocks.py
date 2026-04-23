@@ -16,20 +16,4 @@ async def stock_search(symbols):
     Raises:
         Exception: raises a general exception when the request does not succeed.
     """
-
-    request_url = '{}/stocks/search/'.format(
-        BASE_URL
-    )
-
-    payload = {
-        'symbols': symbols
-    }
-
-    async with aiohttp.request('POST', request_url, json=payload) as resp:
-        if resp.status != 200:
-            raise Exception(
-                'Searching for stocks {} failed'.format(', '.join(payload['symbols']))
-            )
-        data = await resp.json()
-
-    return data["stocks"]
+    pass

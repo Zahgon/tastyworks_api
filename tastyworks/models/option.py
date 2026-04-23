@@ -23,8 +23,7 @@ class Option(Security):
     quantity: int = 1
 
     def _get_underlying_type_string(self, underlying_type: UnderlyingType):
-        if underlying_type == UnderlyingType.EQUITY:
-            return 'Equity Option'
+        pass
 
     def get_occ2010_symbol(self):
         strike_int, strike_dec = divmod(self.strike, 1)
@@ -41,20 +40,7 @@ class Option(Security):
         return res
 
     def get_dxfeed_symbol(self):
-        if self.strike % 1 == 0:
-            strike_str = '{0:.0f}'.format(self.strike)
-        else:
-            strike_str = '{0:.2f}'.format(self.strike)
-            if strike_str[-1] == '0':
-                strike_str = strike_str[:-1]
-
-        res = '.{ticker}{exp_date}{type}{strike}'.format(
-            ticker=self.ticker,
-            exp_date=self.expiry.strftime('%y%m%d'),
-            type=self.option_type.value,
-            strike=strike_str
-        )
-        return res
+        pass
 
     def to_tasty_json(self):
         res = {

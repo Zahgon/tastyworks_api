@@ -46,7 +46,7 @@ class OptionChain(object):
         return self._get_filter_strategy('strike')
 
     def get_all_expirations(self):
-        return self._get_filter_strategy('expiry')
+        pass
 
 
 async def get_option_chain(session, underlying: Underlying, expiration: date = None) -> OptionChain:

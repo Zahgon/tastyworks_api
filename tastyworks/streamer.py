@@ -30,7 +30,7 @@ class DataStreamer(object):
         )
 
     async def _cometd_close(self):
-        await self.cometd_client.close()
+        pass
 
     async def add_data_sub(self, values):
         LOGGER.debug(f'Adding subscription: {values}')
@@ -38,8 +38,7 @@ class DataStreamer(object):
 
     async def remove_data_sub(self, values):
         # NOTE: Experimental, unconfirmed. Needs testing
-        LOGGER.info(f'Removing subscription: {values}')
-        await self._send_msg(dxfeed.SUBSCRIPTION_CHANNEL, {'remove': values})
+        pass
 
     async def _consumer(self, message):
         return dxfeed_mapper.map_message(message)
@@ -51,8 +50,7 @@ class DataStreamer(object):
         await self.cometd_client.publish(channel, message)
 
     async def reset_data_subs(self):
-        LOGGER.debug('Resetting data subscriptions')
-        await self._send_msg(dxfeed.SUBSCRIPTION_CHANNEL, {'reset': True})
+        pass
 
     def get_streamer_token(self):
         return self._get_streamer_data()['data']['token']
@@ -74,28 +72,10 @@ class DataStreamer(object):
         return resp.json()
 
     def _get_streamer_websocket_url(self):
-        socket_url = self._get_streamer_data()['data']['websocket-url']
-        full_url = '{}/cometd'.format(socket_url)
-        return full_url
+        pass
 
     async def _setup_connection(self):
-        aiocometd.client.DEFAULT_CONNECTION_TYPE = ConnectionType.WEBSOCKET
-        streamer_url = self._get_streamer_websocket_url()
-        LOGGER.info('Connecting to url: %s', streamer_url)
-
-        auth_extension = AuthExtension(self.get_streamer_token())
-        cometd_client = aiocometd.Client(
-            streamer_url,
-            auth=auth_extension,
-        )
-        await cometd_client.open()
-        await cometd_client.subscribe(dxfeed.DATA_CHANNEL)
-
-        self.cometd_client = cometd_client
-        self.logged_in = True
-        LOGGER.info('Connected and logged in to dxFeed data stream')
-
-        await self.reset_data_subs()
+        pass
 
     async def listen(self):
         async for msg in self.cometd_client:
@@ -110,21 +90,16 @@ class AuthExtension(aiocometd.AuthExtension):
         self.streamer_token = streamer_token
 
     def _get_login_msg(self):
-        return {'ext': {'com.devexperts.auth.AuthToken': f'{self.streamer_token}'}}
+        pass
 
     def _get_advice_msg(self):
-        return {
-            'timeout': 60 * 1000,
-            'interval': 0
-        }
+        pass
 
     async def incoming(self, payload, headers=None):
         pass
 
     async def outgoing(self, payload, headers=None):
-        for entry in payload:
-            if 'clientId' not in entry:
-                entry.update(self._get_login_msg())
+        pass
 
     async def authenticate(self):
         pass
